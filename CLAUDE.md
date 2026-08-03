@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `smol` is a deliberately minimal AI agent: a single Go file ([smol.go](smol.go), ~75 dense lines) with no third-party dependencies, no go.mod, no tests, and no system prompt. Minimalism is the point — understandability in an afternoon, few tokens, stdlib only. Any change must preserve that philosophy; resist adding dependencies, files, or abstraction.
 
-The code in [readme.md](readme.md) is a duplicate of `smol.go` — keep the two in sync when editing either.
+[readme.md](readme.md) links to `smol.go` rather than embedding it; no code duplication to keep in sync.
 
 ## Run
 
