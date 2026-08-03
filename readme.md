@@ -49,7 +49,7 @@ func agent(out chan<- string,in <-chan string,id string,h []any,l int){
  defer close(out)
  n:=0
  tools:=[]M{{"type":"custom","name":"sh"}}
- if l>0{tools=append(tools,M{"type":"custom","name":"subagent","description":"Fork this conversation into a sub-agent that shares your history. Input is a message for it. Resolves immediately with a subagent id; the answer arrives later as a user message."})}
+ if l>0{tools=append(tools,M{"type":"custom","name":"subagent"})}
  for{
   t,ok:=<-in;if !ok{return}
   h=append(h,M{"role":"user","content":t})
