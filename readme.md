@@ -37,6 +37,7 @@ func user(out chan<- string,in <-chan string){
   }
   s:=bufio.NewScanner(os.Stdin)
   for s.Scan(){if len(bytes.TrimSpace(s.Bytes()))>0{out<-s.Text()}}
+  os.Exit(0)
  }()
  if tty{fmt.Print("> ")}
  for t:=range in{
