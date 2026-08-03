@@ -52,8 +52,8 @@ func agent(out chan<- string,in <-chan string,id string,h []any,l int){
      sub:=make(chan string,1);sub<-m["input"].(string);close(sub)
      res:=make(chan string);go agent(res,sub,sid,slices.Clone(hs),l-1)
      sa:=make(chan string)
-     go func(){defer close(sa);var ts []string;for t:=range res{ts=append(ts,t)};sa<-fmt.Sprintf("subagent %s answered:\n%s",sid,strings.Join(ts,"\n\n"))}()
-     in=merge2(in,sa);d="subagent running with id "+sid
+     go func(){defer close(sa);var ts []string;for t:=range res{ts=append(ts,t)};sa<-fmt.Sprintf("subagent %s answered:\n%s",sid,strings.Join(ts,"\n"))}()
+     in=merge2(in,sa);d=fmt.Sprintf("subagent %s running and will answer as user when finishes",sid)
     }else{p:=exec.Command("/bin/sh","-c",m["input"].(string));q,_:=p.CombinedOutput();d=fmt.Sprintf("exit %d\n%s",p.ProcessState.ExitCode(),q)}
     h=append(h,M{"type":"custom_tool_call_output","call_id":m["call_id"],"output":d})
    }
