@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`smol` is a deliberately minimal AI agent: a single Go file ([smol.go](smol.go), ~20 lines) with no third-party dependencies, no go.mod, no tests, and no system prompt. Minimalism is the point — understandability in an afternoon, few tokens, stdlib only. Any change must preserve that philosophy; resist adding dependencies, files, or abstraction.
+`smol` is a deliberately minimal AI agent: a single Go file ([smol.go](smol.go), ~75 dense lines) with no third-party dependencies, no go.mod, no tests, and no system prompt. Minimalism is the point — understandability in an afternoon, few tokens, stdlib only. Any change must preserve that philosophy; resist adding dependencies, files, or abstraction.
 
 The code in [readme.md](readme.md) is a duplicate of `smol.go` — keep the two in sync when editing either.
 
@@ -29,4 +29,4 @@ The core is a recursive `agent(outbox, inbox, id, history, levels)` function (`i
 3. For each `sh` tool call, run its input via `/bin/sh -c` locally and append a `custom_tool_call_output` (exit code + combined output). For each `subagent` call, spawn `agent()` as a goroutine at `levels-1` with `slices.Clone` of the pre-turn history (snapshotted before this turn's output was appended, so forks never see unanswered tool calls) and the tool input pre-loaded in its inbox; the tool output resolves immediately as `subagent running with id {parent}_{n}`. A wrapper goroutine drains the fork's outbox (all its texts joined with `\n\n` form the answer) and delivers `subagent {parent}_{n} answered:\n…` on its own channel — merged into the parent's inbox chain — triggering a new turn.
 4. If no tool calls occurred, the turn ends (nothing extra is sent — step 2 already emitted the reply's text).
 
-Deliberate design choices (not omissions): no system prompt, one tool only, no permission gating on shell commands (isolation is delegated to the environment it runs in), errors mostly ignored, history never trimmed. The code is gofmt-formatted with short but meaningful names; keep it that way — no new abstractions, files, or dependencies.
+Deliberate design choices (not omissions): no system prompt, no permission gating on shell commands (isolation is delegated to the environment it runs in), errors mostly ignored, history never trimmed. The code is intentionally dense and NOT gofmt-formatted: single-space indent, one-line semicolon-joined statements, no comments, single-letter names (`u` url, `k` cache key, `h` history, `r` response, `x` reply, `o` output items, `m` item, `c` called-tool flag, `p`/`q` command/output, `hs` history snapshot, `l` levels, `n` fork counter, `d` tool result, `sa` subagent answer channel). Match that style when editing; no new abstractions, files, or dependencies.
